@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2b2d42 0%, #14151f 70%);
+  font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+  color: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 60px;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Header */
+.game-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.game-header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.score-box {
+  background: #1f2130;
+  border: 2px solid #3a3d5c;
+  border-radius: 10px;
+  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.score-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #9a9dc2;
+  letter-spacing: 1px;
+}
+
+.score-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.btn-restart {
+  background: #ef476f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-restart:hover {
+  background: #d63f63;
+  transform: translateY(-2px);
+}
+
+.btn-restart:active {
+  transform: translateY(0);
+}
+
+/* Deck */
+.deck-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.deck-label {
+  font-size: 0.85rem;
+  color: #9a9dc2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.deck-card {
+  width: 76px;
+  height: 106px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #3a3d5c, 0 8px 18px rgba(0, 0, 0, 0.45);
+  animation: deck-pop 0.25s ease;
+}
+
+.deck-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.deck-hint {
+  font-size: 0.75rem;
+  color: #6d70a0;
+}
+
+/* Board */
+.board {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.column {
+  position: relative;
+  background: #1a1c29;
+  border: 2px solid #2e3050;
+  border-radius: 12px;
+  height: 640px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.column:hover {
+  border-color: #5a5fc7;
+  background: #20233a;
+}
+
+.column:active {
+  transform: scale(0.99);
+}
+
+.column-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 0;
+  overflow: hidden;
+}
+
+.column-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6d70a0;
+  padding: 6px 0;
+  border-top: 1px solid #2e3050;
+}
+
+.card {
+  width: 70%;
+  aspect-ratio: 99 / 140;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.card:not(:first-child) {
+  margin-top: -68%;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card.card-enter {
+  animation: card-drop 0.2s ease;
+}
+
+.card.card-merge {
+  animation: card-merge 0.25s ease;
+}
+
+.column.clearing .column-stack {
+  animation: clear-flash 0.5s ease;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 16, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  background: #1f2130;
+  border: 2px solid #3a3d5c;
+  border-radius: 14px;
+  padding: 32px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+}
+
+.overlay-icon {
+  width: 64px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.overlay-content h2 {
+  color: #ef476f;
+}
+
+.final-score-line {
+  font-weight: 700;
+  color: #ffd166;
+  margin-bottom: 10px;
+}
+
+.new-best-line {
+  font-weight: 700;
+  color: #06d6a0;
+  margin: -6px 0 10px;
+}
+
+/* Animations */
+@keyframes deck-pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes card-drop {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes card-merge {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes clear-flash {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(2.2); }
+  100% { filter: brightness(1); }
+}
+
+@media (max-width: 620px) {
+  .column {
+    height: 360px;
+  }
+  .game-header h1 {
+    font-size: 1.3rem;
+  }
+}

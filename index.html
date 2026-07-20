@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solitario 2048 | Programación Orientada a la Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="game-container">
+
+    <header class="game-header">
+      <h1>Solitario 2048</h1>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span class="score-label">Puntos</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">Mejor puntaje</span>
+          <span class="score-value" id="best-score">0</span>
+        </div>
+        <button class="btn-restart" id="restart-btn">Reiniciar</button>
+      </div>
+    </header>
+
+    <section class="deck-area">
+      <span class="deck-label">Carta actual</span>
+      <div class="deck-card">
+        <img id="deck-card-img" src="assets/cartas/carta1.png" alt="Carta actual">
+      </div>
+      <p class="deck-hint">Haz clic en una columna para soltarla</p>
+    </section>
+
+    <section class="board" id="board">
+      <div class="column" data-col="0">
+        <div class="column-stack" id="stack-0"></div>
+        <div class="column-footer">Col. 1</div>
+      </div>
+      <div class="column" data-col="1">
+        <div class="column-stack" id="stack-1"></div>
+        <div class="column-footer">Col. 2</div>
+      </div>
+      <div class="column" data-col="2">
+        <div class="column-stack" id="stack-2"></div>
+        <div class="column-footer">Col. 3</div>
+      </div>
+      <div class="column" data-col="3">
+        <div class="column-stack" id="stack-3"></div>
+        <div class="column-footer">Col. 4</div>
+      </div>
+    </section>
+
+    <div class="overlay hidden" id="game-over-overlay">
+      <div class="overlay-content">
+        <img src="assets/cartas/cartaDescarte0.png" alt="Fin del juego" class="overlay-icon">
+        <h2>¡Juego Terminado!</h2>
+        <p>Una columna alcanzó el límite de cartas.</p>
+        <p class="final-score-line">Puntuación final: <span id="final-score">0</span></p>
+        <p class="new-best-line hidden" id="new-best-line">¡Nuevo mejor puntaje!</p>
+        <button class="btn-restart" id="overlay-restart-btn">Jugar de nuevo</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
